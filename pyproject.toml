@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kalshi-btc15"
+version = "0.1.0"
+description = "Kalshi BTC 15-minute market data collector, fair-value model, paper trader, and backtester."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "tzdata>=2024.1",
+    "websockets>=12.0",
+]
+
+[project.scripts]
+kalshi-btc15 = "kalshi_btc15.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kalshi_btc15*"]
